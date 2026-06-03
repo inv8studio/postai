@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PostAI — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-logo">
+      <a href="index.html" class="logo">Post<span>AI</span></a>
+    </div>
+
+    <nav class="sb-nav">
+      <a class="sb-link active" data-page="home" onclick="showPage('home', this)">
+        <span class="sb-icon-wrap"><span class="sb-icon">🏠</span></span> Dashboard
+      </a>
+      <a class="sb-link" href="generate.html">
+        <span class="sb-icon-wrap"><span class="sb-icon">✏️</span></span> Create Post
+      </a>
+      <a class="sb-link" data-page="scheduled" onclick="showPage('scheduled', this)">
+        <span class="sb-icon-wrap"><span class="sb-icon">📅</span></span> Scheduled Posts
+      </a>
+      <a class="sb-link" data-page="calendar" onclick="showPage('calendar', this)">
+        <span class="sb-icon-wrap"><span class="sb-icon">📆</span></span> Calendar
+      </a>
+      <a class="sb-link" data-page="brandkit" onclick="showPage('brandkit', this)">
+        <span class="sb-icon-wrap"><span class="sb-icon">🎨</span></span> Brand Kit
+      </a>
+      <a class="sb-link" data-page="credits" onclick="showPage('credits', this)">
+        <span class="sb-icon-wrap"><span class="sb-icon">⚡</span></span> Credits
+      </a>
+      <a class="sb-link" data-page="referrals" onclick="showPage('referrals', this)">
+        <span class="sb-icon-wrap"><span class="sb-icon">👥</span></span> Referrals
+      </a>
+    </nav>
+
+    <div class="sb-credits-box">
+      <div class="sb-credits-label">Credits Left</div>
+      <div class="sb-credits-num" id="sbCredits">3</div>
+      <a href="#" onclick="showPage('credits', null)" class="sb-topup">Top Up →</a>
+    </div>
+
+    <div class="sb-user" id="sbUser">
+      <div class="sb-user-avatar" id="sbAvatar">👤</div>
+      <div>
+        <div class="sb-user-name" id="sbUserName">Loading…</div>
+        <div class="sb-user-biz" id="sbUserBiz">—</div>
+      </div>
+      <button class="sb-logout" onclick="handleLogout()" title="Log out">↩</button>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="dash-main">
+
+    <!-- Mobile topbar -->
+    <div class="dash-topbar">
+      <button class="dash-menu-btn" onclick="toggleSidebar()">☰</button>
+      <a href="index.html" class="logo">Post<span>AI</span></a>
+      <div class="dash-topbar-credits">⚡ <span id="topbarCredits">3</span></div>
+    </div>
+
+    <!-- ═══ HOME / OVERVIEW ═══ -->
+    <section class="dash-page active" id="page-home">
+      <div class="dash-header">
+        <div>
+          <h1 class="dash-title" id="homeGreeting">Good morning! 👋</h1>
+          <p class="dash-sub">Here's what's happening with your business.</p>
+        </div>
+        <a href="generate.html" class="btn-create">✏️ Create Post</a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--blue">📅</div>
+          <div>
+            <div class="stat-num" id="statScheduled">0</div>
+            <div class="stat-label">Scheduled Posts</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--yellow">⚡</div>
+          <div>
+            <div class="stat-num" id="homeCredits">3</div>
+            <div class="stat-label">Credits Remaining</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--green">✓</div>
+          <div>
+            <div class="stat-num" id="statPublished">0</div>
+            <div class="stat-label">Posts Published</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--purple">👥</div>
+          <div>
+            <div class="stat-num">0</div>
+            <div class="stat-label">Referrals Sent</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick actions -->
+      <div class="dash-section-title">Quick Actions</div>
+      <div class="quick-actions">
+        <a href="generate.html" class="qa-card">
+          <div class="qa-icon">✏️</div>
+          <div class="qa-label">Create New Post</div>
+          <div class="qa-desc">Generate a branded Facebook post</div>
+        </a>
+        <div class="qa-card" onclick="showPage('brandkit', null)">
+          <div class="qa-icon">🎨</div>
+          <div class="qa-label">Edit Brand Kit</div>
+          <div class="qa-desc">Update your logo, colors & tone</div>
+        </div>
+        <div class="qa-card" onclick="showPage('scheduled', null)">
+          <div class="qa-icon">📅</div>
+          <div class="qa-label">View Schedule</div>
+          <div class="qa-desc">See your upcoming posts</div>
+        </div>
+        <div class="qa-card" onclick="showPage('credits', null)">
+          <div class="qa-icon">⚡</div>
+          <div class="qa-label">Buy Credits</div>
+          <div class="qa-desc">Top up and keep posting</div>
+        </div>
+      </div>
+
+      <!-- Recent activity placeholder -->
+      <div class="dash-section-title">Recent Activity</div>
+      <div class="empty-state">
+        <div class="es-icon">📝</div>
+        <div class="es-title">No posts yet</div>
+        <div class="es-sub">Create your first post to see activity here.</div>
+        <a href="generate.html" class="btn-create" style="margin-top:12px">✏️ Create My First Post →</a>
+      </div>
+    </section>
+
+    <!-- ═══ CALENDAR ═══ -->
+    <section class="dash-page" id="page-calendar">
+      <div class="dash-header">
+        <div>
+          <h1 class="dash-title">Content Calendar</h1>
+          <p class="dash-sub">Schedule posts around Philippine holidays and key dates.</p>
+        </div>
+        <a href="generate.html" class="btn-create">✏️ Create Post</a>
+      </div>
+
+      <div class="cal-layout">
+        <!-- LEFT: Calendar grid -->
+        <div class="cal-panel">
+
+          <!-- Month nav -->
+          <div class="cal-month-nav">
+            <button class="cal-nav-btn" onclick="calNavigate(-1)">←</button>
+            <div class="cal-month-label" id="calMonthLabel">June 2025</div>
+            <button class="cal-nav-btn" onclick="calNavigate(1)">→</button>
+            <button class="cal-today-btn" onclick="calGoToday()">Today</button>
+          </div>
+
+          <!-- Day headers -->
+          <div class="cal-day-headers">
+            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+          </div>
+
+          <!-- Grid -->
+          <div class="cal-grid" id="calGrid"></div>
+
+          <!-- Legend -->
+          <div class="cal-legend">
+            <div class="cal-legend-item"><span class="cal-legend-dot cal-legend-dot--today"></span> Today</div>
+            <div class="cal-legend-item"><span class="cal-legend-dot cal-legend-dot--regular"></span> Regular Holiday</div>
+            <div class="cal-legend-item"><span class="cal-legend-dot cal-legend-dot--special"></span> Special Holiday</div>
+            <div class="cal-legend-item"><span class="cal-legend-dot cal-legend-dot--post"></span> Scheduled Post</div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Selected day detail -->
+        <div class="cal-detail" id="calDetail">
+          <div class="cal-detail-empty" id="calDetailEmpty">
+            <div class="cal-detail-empty-icon">📆</div>
+            <div class="cal-detail-empty-title">Select a date</div>
+            <div class="cal-detail-empty-sub">Click any day to see details,<br/>holidays, and scheduled posts.</div>
+          </div>
+          <div class="cal-detail-content" id="calDetailContent" style="display:none">
+            <div class="cal-detail-date" id="calDetailDate"></div>
+
+            <!-- Holiday card -->
+            <div class="cal-holiday-card" id="calHolidayCard" style="display:none">
+              <div class="cal-hc-top">
+                <div class="cal-hc-emoji" id="calHcEmoji">🎄</div>
+                <div>
+                  <div class="cal-hc-type" id="calHcType">Regular Holiday</div>
+                  <div class="cal-hc-name" id="calHcName">Christmas Day</div>
+                </div>
+              </div>
+              <p class="cal-hc-tip">PostAI can create a holiday post for this date!</p>
+              <a class="cal-hc-btn" id="calHcBtn" href="generate.html">✏️ Create Holiday Post →</a>
+            </div>
+
+            <!-- Posts on this day -->
+            <div class="cal-detail-section" id="calDayPostsSection" style="display:none">
+              <div class="cal-detail-section-title">Scheduled Posts</div>
+              <div id="calDayPosts"></div>
+            </div>
+
+            <!-- Add post CTA -->
+            <a class="cal-add-post-btn" id="calAddPostBtn" href="generate.html">+ Schedule a Post for This Day</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming holidays strip -->
+      <div class="cal-upcoming-strip">
+        <div class="cal-upcoming-title">Upcoming Philippine Holidays</div>
+        <div class="cal-upcoming-list" id="calUpcomingList"></div>
+      </div>
+    </section>
+
+    <!-- ═══ SCHEDULED POSTS ═══ -->
+    <section class="dash-page" id="page-scheduled">
+      <div class="dash-header">
+        <div>
+          <h1 class="dash-title">Scheduled Posts</h1>
+          <p class="dash-sub">All your upcoming and past posts in one place.</p>
+        </div>
+        <a href="generate.html" class="btn-create">✏️ Create Post</a>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="upcoming" onclick="filterPosts('upcoming', this)">Upcoming</button>
+        <button class="filter-tab" data-filter="published" onclick="filterPosts('published', this)">Published</button>
+        <button class="filter-tab" data-filter="all" onclick="filterPosts('all', this)">All Posts</button>
+      </div>
+
+      <div class="posts-list" id="postsList"></div>
+
+      <div class="empty-state" id="emptyPosts" style="display:none">
+        <div class="es-icon">📅</div>
+        <div class="es-title">No scheduled posts</div>
+        <div class="es-sub">Create a post and schedule it to see it here.</div>
+        <a href="generate.html" class="btn-create" style="margin-top:12px">✏️ Create Post →</a>
+      </div>
+    </section>
+
+    <!-- ═══ BRAND KIT ═══ -->
+    <section class="dash-page" id="page-brandkit">
+      <div class="dash-header">
+        <div>
+          <h1 class="dash-title">Brand Kit</h1>
+          <p class="dash-sub">Your business identity used in every post.</p>
+        </div>
+        <button class="btn-create" onclick="saveBrandKit()">💾 Save Changes</button>
+      </div>
+
+      <div class="bk-layout">
+        <!-- Form -->
+        <div class="bk-form">
+          <div class="bk-card">
+            <div class="bk-card-title">Business Info</div>
+
+            <div class="bk-field">
+              <label class="bk-label">Business Name</label>
+              <div class="bk-input-wrap">
+                <span class="bk-icon">🏪</span>
+                <input type="text" class="bk-input" id="bk-bizname" placeholder="Nanay's Carinderia" />
+              </div>
+            </div>
+
+            <div class="bk-field">
+              <label class="bk-label">Business Tagline <span class="bk-hint">(optional)</span></label>
+              <div class="bk-input-wrap">
+                <span class="bk-icon">💬</span>
+                <input type="text" class="bk-input" id="bk-tagline" placeholder="e.g. Lutong bahay, araw-araw!" />
+              </div>
+            </div>
+
+            <div class="bk-field">
+              <label class="bk-label">Business Category</label>
+              <select class="bk-select" id="bk-category">
+                <option value="Food & Carinderia">🍱 Food &amp; Carinderia</option>
+                <option value="Salon & Beauty">✂️ Salon &amp; Beauty</option>
+                <option value="Hardware Store">🔧 Hardware Store</option>
+                <option value="Resto-Bar">🍻 Resto-Bar</option>
+                <option value="Clothing & Fashion">👗 Clothing &amp; Fashion</option>
+                <option value="Sari-Sari Store">🛒 Sari-Sari Store</option>
+                <option value="Other">··· Other</option>
+              </select>
+            </div>
+
+            <div class="bk-field">
+              <label class="bk-label">Logo</label>
+              <div class="bk-logo-row">
+                <div class="bk-logo-preview" id="bkLogoPreview">🏪</div>
+                <div>
+                  <input type="file" id="bkLogoFile" accept="image/*" hidden onchange="handleBkLogo(event)" />
+                  <button class="bk-upload-btn" onclick="document.getElementById('bkLogoFile').click()">⬆ Upload Logo</button>
+                  <div class="bk-upload-hint">PNG or JPG, max 5MB</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Business Documents card -->
+          <div class="bk-card">
+            <div class="bk-card-title-row">
+              <div class="bk-card-title">Business Documents</div>
+              <div class="bk-tooltip-wrap">
+                <button class="bk-tooltip-btn" aria-label="Why upload documents?">?</button>
+                <div class="bk-tooltip-box">
+                  <div class="bk-tooltip-title">Why upload documents?</div>
+                  <p>PostAI reads your files — menus, brochures, price lists — to write captions with <strong>real details</strong> about your business instead of generic text.</p>
+                  <div class="bk-tooltip-examples">
+                    <div class="bk-tt-ex">📄 Menu PDF → "Chicken Adobo ₱85"</div>
+                    <div class="bk-tt-ex">📋 Price list → "Haircut starts at ₱120"</div>
+                    <div class="bk-tt-ex">📝 Store info → Hours, location, promos</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bk-field">
+              <label class="bk-label">
+                Upload Business Files
+                <span class="bk-hint">(optional)</span>
+              </label>
+              <input type="file" id="bkDocFile" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg" multiple hidden onchange="handleBkDocUpload(event)" />
+              <div class="bk-doc-drop" id="bkDocDrop"
+                onclick="document.getElementById('bkDocFile').click()"
+                ondragover="bkDocDragOver(event)"
+                ondragleave="bkDocDragLeave(event)"
+                ondrop="bkDocDrop(event)">
+                <div class="bk-doc-drop-icon">📁</div>
+                <div class="bk-doc-drop-title">Drop files here or click to upload</div>
+                <div class="bk-doc-drop-hint">PDF, DOC, DOCX, TXT, or images · Max 10MB each</div>
+              </div>
+
+              <!-- Uploaded files list -->
+              <div class="bk-doc-list" id="bkDocList"></div>
+
+              <!-- Disclaimer -->
+              <div class="bk-doc-disclaimer">
+                <span class="bk-disclaimer-icon">🛡</span>
+                <div>
+                  <strong>Your files are private and secure.</strong>
+                  Documents you upload are used <em>only</em> to improve your generated captions — they are never shared with third parties, sold, or used for any other purpose. You can remove any file at any time.
+                </div>
+              </div>
+            </div>
+
+            <div class="bk-field">
+              <label class="bk-label">
+                Business Description
+                <div class="bk-tooltip-wrap bk-tooltip-wrap--inline">
+                  <button class="bk-tooltip-btn" aria-label="About business description">?</button>
+                  <div class="bk-tooltip-box bk-tooltip-box--left">
+                    <div class="bk-tooltip-title">Used in every caption</div>
+                    <p>This text is injected into every post PostAI generates for you. The more specific, the better — include your specialty, location, and what makes you different.</p>
+                  </div>
+                </div>
+              </label>
+              <textarea class="bk-textarea" id="bk-description" rows="4"
+                placeholder="e.g. We are a family-owned carinderia in Baguio City serving home-cooked Filipino meals. Our specialty is slow-cooked kare-kare. Open daily 7AM–8PM."></textarea>
+              <div class="bk-char-row">
+                <span class="bk-char-count"><span id="bkDescCount">0</span> / 500</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bk-card">
+            <div class="bk-card-title">Voice &amp; Style</div>
+
+            <div class="bk-field">
+              <label class="bk-label">Brand Tone</label>
+              <div class="bk-tone-grid" id="bkToneGrid">
+                <button type="button" class="bk-tone active" data-val="Friendly" onclick="bkSelectTone(this)">
+                  <span>😊</span>
+                  <div><div class="bk-tone-name">Friendly</div><div class="bk-tone-desc">Warm &amp; approachable</div></div>
+                </button>
+                <button type="button" class="bk-tone" data-val="Promotional" onclick="bkSelectTone(this)">
+                  <span>📣</span>
+                  <div><div class="bk-tone-name">Promotional</div><div class="bk-tone-desc">Fun &amp; sales-focused</div></div>
+                </button>
+                <button type="button" class="bk-tone" data-val="Professional" onclick="bkSelectTone(this)">
+                  <span>💼</span>
+                  <div><div class="bk-tone-name">Professional</div><div class="bk-tone-desc">Trustworthy &amp; polished</div></div>
+                </button>
+                <button type="button" class="bk-tone" data-val="Formal" onclick="bkSelectTone(this)">
+                  <span>🏛️</span>
+                  <div><div class="bk-tone-name">Formal</div><div class="bk-tone-desc">Serious &amp; authoritative</div></div>
+                </button>
+              </div>
+            </div>
+
+            <div class="bk-field">
+              <label class="bk-label">Preferred Caption Language</label>
+              <div class="bk-lang-grid" id="bkLangGrid">
+                <button type="button" class="bk-lang active" data-val="Filipino" onclick="bkSelectLang(this)">🇵🇭 Filipino</button>
+                <button type="button" class="bk-lang" data-val="Taglish" onclick="bkSelectLang(this)">🌐 Taglish</button>
+                <button type="button" class="bk-lang" data-val="English" onclick="bkSelectLang(this)">🇬🇧 English</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live preview card -->
+        <div class="bk-preview-col">
+          <div class="bk-preview-label">Live Preview</div>
+          <div class="bk-fb-card">
+            <div class="bk-fb-header">
+              <div class="bk-fb-avatar" id="bkPreviewAvatar">🏪</div>
+              <div>
+                <div class="bk-fb-name" id="bkPreviewName">Your Business</div>
+                <div class="bk-fb-time">Just now · 🌐</div>
+              </div>
+            </div>
+            <p class="bk-fb-caption" id="bkPreviewCaption">Your caption will appear here, tailored to your brand tone and language preference.</p>
+            <div class="bk-fb-image">
+              <div class="bk-fb-headline" id="bkPreviewHeadline">YOUR BUSINESS</div>
+              <div class="bk-fb-emoji" id="bkPreviewEmoji">🏪</div>
+            </div>
+          </div>
+          <div class="bk-preview-note">
+            <span>✦</span>
+            <span>PostAI uses this info to create every post. Keep it updated for the best results.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CREDITS ═══ -->
+    <section class="dash-page" id="page-credits">
+      <div class="dash-header">
+        <div>
+          <h1 class="dash-title">Credits &amp; Billing</h1>
+          <p class="dash-sub">Credits are used only when you approve a post.</p>
+        </div>
+      </div>
+
+      <!-- Current balance -->
+      <div class="credits-balance-card">
+        <div class="cbc-left">
+          <div class="cbc-icon">⚡</div>
+          <div>
+            <div class="cbc-label">Your Balance</div>
+            <div class="cbc-num" id="creditsBalance">3 Credits</div>
+          </div>
+        </div>
+        <div class="cbc-note">Credits never expire · Only deducted on approval</div>
+      </div>
+
+      <!-- Credit packages -->
+      <div class="dash-section-title">Buy More Credits</div>
+      <div class="credit-packs">
+        <div class="credit-pack">
+          <div class="cp-posts">10 POSTS</div>
+          <div class="cp-price">₱150</div>
+          <div class="cp-per">₱15 / post</div>
+          <div class="cp-note"><span>☕</span> Less than a cup of coffee</div>
+          <button class="cp-btn" onclick="buyCredits(10, 150)">Buy 10 Credits</button>
+        </div>
+        <div class="credit-pack credit-pack--featured">
+          <div class="cp-best">★ BEST VALUE</div>
+          <div class="cp-posts cp-posts--blue">40 POSTS</div>
+          <div class="cp-price">₱500</div>
+          <div class="cp-per">₱12.50 / post</div>
+          <div class="cp-note"><span>🧋</span> Better value for your business</div>
+          <button class="cp-btn cp-btn--featured" onclick="buyCredits(40, 500)">Buy 40 Credits</button>
+        </div>
+      </div>
+
+      <!-- Payment methods -->
+      <div class="dash-section-title">Payment Methods</div>
+      <div class="pay-methods">
+        <div class="pay-method">💙 GCash</div>
+        <div class="pay-method">💳 Credit/Debit Card</div>
+        <div class="pay-method">🏦 Bank Transfer</div>
+        <div class="pay-method">💸 Maya</div>
+      </div>
+
+      <!-- Purchase history -->
+      <div class="dash-section-title">Purchase History</div>
+      <div class="empty-state">
+        <div class="es-icon">🧾</div>
+        <div class="es-title">No purchases yet</div>
+        <div class="es-sub">Your credit purchase history will appear here.</div>
+      </div>
+    </section>
+
+    <!-- ═══ REFERRALS ═══ -->
+    <section class="dash-page" id="page-referrals">
+      <div class="dash-header">
+        <div>
+          <h1 class="dash-title">Referral Program</h1>
+          <p class="dash-sub">Invite fellow business owners and earn free credits.</p>
+        </div>
+      </div>
+
+      <!-- How it works -->
+      <div class="ref-how">
+        <div class="ref-step-card">
+          <div class="rsc-num">1</div>
+          <div class="rsc-icon">🔗</div>
+          <div class="rsc-body">
+            <div class="rsc-title">Share your link</div>
+            <div class="rsc-desc">Send your unique referral link to another business owner.</div>
+          </div>
+        </div>
+        <div class="ref-arrow">→</div>
+        <div class="ref-step-card">
+          <div class="rsc-num">2</div>
+          <div class="rsc-icon">🎁</div>
+          <div class="rsc-body">
+            <div class="rsc-title">They sign up</div>
+            <div class="rsc-desc">They get bonus starter credits when they join.</div>
+          </div>
+        </div>
+        <div class="ref-arrow">→</div>
+        <div class="ref-step-card">
+          <div class="rsc-num">3</div>
+          <div class="rsc-icon">🎉</div>
+          <div class="rsc-body">
+            <div class="rsc-title">You both earn</div>
+            <div class="rsc-desc">When they approve their first post, you earn free credits!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="ref-stats-row">
+        <div class="ref-stat-card">
+          <div class="rsc-icon-big">👥</div>
+          <div class="rsc-big-num">0</div>
+          <div class="rsc-big-label">Businesses Referred</div>
+        </div>
+        <div class="ref-stat-card ref-stat-card--yellow">
+          <div class="rsc-icon-big">⚡</div>
+          <div class="rsc-big-num">0</div>
+          <div class="rsc-big-label">Credits Earned</div>
+        </div>
+      </div>
+
+      <!-- Referral link -->
+      <div class="ref-link-card">
+        <div class="rlc-label">Your Referral Link</div>
+        <div class="rlc-row">
+          <div class="rlc-input" id="refLinkDisplay">postai.ph/ref/user123</div>
+          <button class="rlc-copy" onclick="copyRefLink()">⧉ Copy</button>
+        </div>
+        <div class="rlc-share">
+          <button class="rlc-share-btn" onclick="showToast('Opening Messenger…', 'blue')">💬 Messenger</button>
+          <button class="rlc-share-btn" onclick="showToast('Opening WhatsApp…', 'blue')">📱 WhatsApp</button>
+          <button class="rlc-share-btn" onclick="showToast('Opening Facebook…', 'blue')">📘 Facebook</button>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end dash-main -->
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- CREDITS PURCHASE MODAL -->
+  <div class="modal-overlay" id="creditsModal">
+    <div class="modal">
+      <div class="modal-header-row">
+        <div>
+          <div class="modal-title" id="creditsModalTitle">Buy 10 Credits</div>
+          <div class="modal-sub" id="creditsModalSub">₱150 · ₱15 per post</div>
+        </div>
+        <button class="modal-close" onclick="closeModal('creditsModal')">✕</button>
+      </div>
+
+      <div class="credit-summary-box">
+        <div class="csb-row"><span>Credits</span><span id="cmCredits">+10</span></div>
+        <div class="csb-row"><span>Current balance</span><span id="cmCurrent">3</span></div>
+        <div class="csb-row"><span>New balance</span><span id="cmNew">13 credits</span></div>
+      </div>
+
+      <div class="modal-field">
+        <div class="modal-label">Pay with</div>
+        <div class="pay-opts">
+          <div class="pay-opt selected" onclick="selectPayOpt(this)">
+            <span class="pay-opt-icon">💙</span>
+            <span class="pay-opt-name">GCash</span>
+            <span class="pay-opt-check">✓</span>
+          </div>
+          <div class="pay-opt" onclick="selectPayOpt(this)">
+            <span class="pay-opt-icon">💳</span>
+            <span class="pay-opt-name">Credit / Debit Card</span>
+            <span class="pay-opt-check"></span>
+          </div>
+          <div class="pay-opt" onclick="selectPayOpt(this)">
+            <span class="pay-opt-icon">💸</span>
+            <span class="pay-opt-name">Maya</span>
+            <span class="pay-opt-check"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="modal-btn-secondary" onclick="closeModal('creditsModal')">Cancel</button>
+        <button class="modal-btn-primary modal-btn-yellow" id="cmPayBtn" onclick="confirmCreditsPurchase()">Pay ₱150 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT POST MODAL -->
+  <div class="modal-overlay" id="editPostModal">
+    <div class="modal">
+      <div class="modal-header-row">
+        <div>
+          <div class="modal-title">Edit Post</div>
+          <div class="modal-sub">Changes are saved to your scheduled post.</div>
+        </div>
+        <button class="modal-close" onclick="closeModal('editPostModal')">✕</button>
+      </div>
+      <input type="hidden" id="editPostId" />
+      <div class="modal-field">
+        <label class="modal-label">Caption</label>
+        <textarea class="modal-textarea" id="editCaption" rows="4"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-btn-secondary" onclick="closeModal('editPostModal')">Cancel</button>
+        <button class="modal-btn-primary" onclick="saveEditedPost()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

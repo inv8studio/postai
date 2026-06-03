@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PostAI — Set Up Your Brand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="onboarding.css" />
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="ob-topbar">
+    <a href="index.html" class="logo">Post<span>AI</span></a>
+    <div class="ob-progress" id="obProgress" style="visibility:hidden">
+      <div class="ob-progress-bar" id="obProgressBar"></div>
+    </div>
+    <button class="ob-skip-top" id="obSkipTop" onclick="skipOnboarding()" style="visibility:hidden">
+      Skip for now →
+    </button>
+  </header>
+
+  <main class="ob-main">
+
+    <!-- ═══════════════════════════════
+         SCREEN 0 — WELCOME
+    ════════════════════════════════ -->
+    <div class="ob-screen active" id="obScreen0">
+      <div class="ob-welcome">
+        <div class="ob-welcome-icon">🎉</div>
+        <h1 class="ob-welcome-title">Welcome to PostAI, <span id="obWelcomeName">there</span>!</h1>
+        <p class="ob-welcome-sub">You're in. Now let's set up your brand so PostAI can create posts that <strong>sound exactly like your business</strong> — every time.</p>
+
+        <div class="ob-welcome-steps">
+          <div class="ob-ws-item">
+            <div class="ob-ws-num">1</div>
+            <div>
+              <div class="ob-ws-label">Business Info</div>
+              <div class="ob-ws-desc">Name and category</div>
+            </div>
+          </div>
+          <div class="ob-ws-divider"></div>
+          <div class="ob-ws-item">
+            <div class="ob-ws-num">2</div>
+            <div>
+              <div class="ob-ws-label">Your Description</div>
+              <div class="ob-ws-desc">What you do and why</div>
+            </div>
+          </div>
+          <div class="ob-ws-divider"></div>
+          <div class="ob-ws-item">
+            <div class="ob-ws-num">3</div>
+            <div>
+              <div class="ob-ws-label">Brand Voice</div>
+              <div class="ob-ws-desc">Tone and language</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ob-welcome-actions">
+          <button class="ob-btn-primary" onclick="goToScreen(1)">Let's Set Up My Brand →</button>
+          <button class="ob-btn-skip" onclick="skipOnboarding()">I'll do this later</button>
+        </div>
+
+        <p class="ob-welcome-note">⏱ Takes about 2 minutes. You can always edit this in your dashboard.</p>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         SCREEN 1 — BUSINESS INFO
+    ════════════════════════════════ -->
+    <div class="ob-screen" id="obScreen1">
+      <div class="ob-step-wrap">
+
+        <div class="ob-step-left">
+          <div class="ob-step-pill">STEP 1 OF 3</div>
+          <h2 class="ob-step-title">Tell us about<br />your business</h2>
+          <p class="ob-step-sub">This helps PostAI create posts that feel authentic to your brand.</p>
+
+          <div class="ob-field">
+            <label class="ob-label">Business Name <span class="ob-req">*</span></label>
+            <div class="ob-input-wrap">
+              <span class="ob-icon">🏪</span>
+              <input type="text" class="ob-input" id="obBizName" placeholder="e.g. Nanay's Carinderia"
+                oninput="updateBizPreview()" />
+            </div>
+          </div>
+
+          <div class="ob-field">
+            <label class="ob-label">Business Category <span class="ob-req">*</span></label>
+            <div class="ob-cat-grid" id="obCatGrid">
+              <button type="button" class="ob-cat" data-val="Food & Carinderia" onclick="obSelectCat(this)">
+                <span class="ob-cat-emoji">🍱</span>
+                <span>Food &amp;<br/>Carinderia</span>
+              </button>
+              <button type="button" class="ob-cat" data-val="Salon & Beauty" onclick="obSelectCat(this)">
+                <span class="ob-cat-emoji">✂️</span>
+                <span>Salon &amp;<br/>Beauty</span>
+              </button>
+              <button type="button" class="ob-cat" data-val="Hardware Store" onclick="obSelectCat(this)">
+                <span class="ob-cat-emoji">🔧</span>
+                <span>Hardware<br/>Store</span>
+              </button>
+              <button type="button" class="ob-cat" data-val="Resto-Bar" onclick="obSelectCat(this)">
+                <span class="ob-cat-emoji">🍻</span>
+                <span>Resto-Bar</span>
+              </button>
+              <button type="button" class="ob-cat" data-val="Clothing & Fashion" onclick="obSelectCat(this)">
+                <span class="ob-cat-emoji">👗</span>
+                <span>Clothing &amp;<br/>Fashion</span>
+              </button>
+              <button type="button" class="ob-cat" data-val="Sari-Sari Store" onclick="obSelectCat(this)">
+                <span class="ob-cat-emoji">🛒</span>
+                <span>Sari-Sari<br/>Store</span>
+              </button>
+              <button type="button" class="ob-cat" data-val="Other" onclick="obSelectCat(this)">
+                <span class="ob-cat-emoji">···</span>
+                <span>Other</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ob-field">
+            <label class="ob-label">
+              Logo <span class="ob-hint">(optional — skip and add later)</span>
+            </label>
+            <div class="ob-logo-row">
+              <div class="ob-logo-preview" id="obLogoPreview">🏪</div>
+              <div>
+                <input type="file" id="obLogoFile" accept="image/*" hidden onchange="handleObLogo(event)" />
+                <button type="button" class="ob-upload-btn" onclick="document.getElementById('obLogoFile').click()">⬆ Upload Logo</button>
+                <div class="ob-upload-hint">PNG or JPG, max 5MB</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ob-bottom-bar">
+            <button class="ob-btn-ghost" onclick="skipOnboarding()">Skip setup</button>
+            <button class="ob-btn-primary" onclick="obNext(1)">Continue →</button>
+          </div>
+        </div>
+
+        <!-- LIVE PREVIEW -->
+        <div class="ob-preview-col">
+          <div class="ob-preview-label">Live Preview</div>
+          <div class="ob-fb-card">
+            <div class="ob-fb-header">
+              <div class="ob-fb-avatar" id="obPreviewAvatar">🍱</div>
+              <div>
+                <div class="ob-fb-name" id="obPreviewName">Your Business</div>
+                <div class="ob-fb-time">Just now · 🌐</div>
+              </div>
+            </div>
+            <p class="ob-fb-caption" id="obPreviewCaption">Your branded caption will appear here once PostAI learns about your business!</p>
+            <div class="ob-fb-image">
+              <div class="ob-fb-headline" id="obPreviewHeadline">YOUR BUSINESS</div>
+              <div class="ob-fb-emoji" id="obPreviewEmoji">🏪</div>
+            </div>
+          </div>
+          <div class="ob-preview-tip">
+            <span>✦</span>
+            <span>The more you tell us, the more on-brand your posts will be.</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         SCREEN 2 — BUSINESS DESCRIPTION
+    ════════════════════════════════ -->
+    <div class="ob-screen" id="obScreen2">
+      <div class="ob-step-wrap">
+
+        <div class="ob-step-left">
+          <div class="ob-step-pill">STEP 2 OF 3</div>
+          <h2 class="ob-step-title">Describe your<br />business</h2>
+          <p class="ob-step-sub">This is used to write your captions. The more detail, the better your posts.</p>
+
+          <div class="ob-field">
+            <label class="ob-label">
+              Business Tagline
+              <span class="ob-hint">(optional)</span>
+            </label>
+            <div class="ob-input-wrap">
+              <span class="ob-icon">💬</span>
+              <input type="text" class="ob-input" id="obTagline"
+                placeholder="e.g. Lutong bahay, araw-araw! or Quality cuts, fair prices." />
+            </div>
+            <div class="ob-field-tip">A short phrase that captures your business in one line.</div>
+          </div>
+
+          <div class="ob-field">
+            <label class="ob-label">
+              About Your Business
+              <span class="ob-hint">(optional but recommended)</span>
+            </label>
+            <textarea class="ob-textarea" id="obDescription"
+              placeholder="Tell PostAI about your business. What do you sell or offer? What makes you special? Who are your customers? The more you share, the better your posts will be.&#10;&#10;Example: We are a family-owned carinderia in Baguio City. We serve home-cooked Filipino meals like adobo, sinigang, and fried chicken. Our specialty is our slow-cooked kare-kare. We've been open for 15 years and our loyal customers keep coming back for the taste of home."
+              rows="6"></textarea>
+            <div class="ob-char-count"><span id="obDescCount">0</span> / 500 characters</div>
+          </div>
+
+          <div class="ob-field">
+            <label class="ob-label">
+              Location / Area
+              <span class="ob-hint">(optional)</span>
+            </label>
+            <div class="ob-input-wrap">
+              <span class="ob-icon">📍</span>
+              <input type="text" class="ob-input" id="obLocation"
+                placeholder="e.g. Baguio City, Cebu, Quezon City…" />
+            </div>
+          </div>
+
+          <div class="ob-bottom-bar">
+            <button class="ob-btn-ghost" onclick="goToScreen(1)">← Back</button>
+            <div style="display:flex;gap:10px">
+              <button class="ob-btn-outline" onclick="skipOnboarding()">Skip setup</button>
+              <button class="ob-btn-primary" onclick="obNext(2)">Continue →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side tip card -->
+        <div class="ob-preview-col">
+          <div class="ob-tip-card">
+            <div class="ob-tip-icon">💡</div>
+            <div class="ob-tip-title">Why does this matter?</div>
+            <p class="ob-tip-body">PostAI uses your business description to write captions that sound like <em>you</em> — not like a generic AI.</p>
+            <div class="ob-tip-examples">
+              <div class="ob-tip-example ob-tip-example--bad">
+                <div class="ob-tip-ex-label">❌ Without description</div>
+                <p>"Great deals today! Come visit us!"</p>
+              </div>
+              <div class="ob-tip-example ob-tip-example--good">
+                <div class="ob-tip-ex-label">✓ With your description</div>
+                <p>"Lutong bahay na tanghalian ngayon! 🍲 Kare-kare special sa Nanay's — pang-alagang luto na mahal sa puso. Open 7AM–8PM sa Baguio City!"</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         SCREEN 3 — BRAND VOICE
+    ════════════════════════════════ -->
+    <div class="ob-screen" id="obScreen3">
+      <div class="ob-step-wrap">
+
+        <div class="ob-step-left">
+          <div class="ob-step-pill">STEP 3 OF 3</div>
+          <h2 class="ob-step-title">Set your<br />brand voice</h2>
+          <p class="ob-step-sub">How do you talk to your customers? This shapes the tone of every post.</p>
+
+          <div class="ob-field">
+            <label class="ob-label">Brand Tone</label>
+            <div class="ob-tone-grid" id="obToneGrid">
+              <button type="button" class="ob-tone active" data-val="Friendly" onclick="obSelectTone(this)">
+                <span class="ob-tone-emoji">😊</span>
+                <div>
+                  <div class="ob-tone-name">Friendly</div>
+                  <div class="ob-tone-desc">Warm, casual, and approachable. Like talking to a neighbor.</div>
+                </div>
+              </button>
+              <button type="button" class="ob-tone" data-val="Promotional" onclick="obSelectTone(this)">
+                <span class="ob-tone-emoji">📣</span>
+                <div>
+                  <div class="ob-tone-name">Promotional</div>
+                  <div class="ob-tone-desc">Energetic and sales-focused. Great for deals and promos.</div>
+                </div>
+              </button>
+              <button type="button" class="ob-tone" data-val="Professional" onclick="obSelectTone(this)">
+                <span class="ob-tone-emoji">💼</span>
+                <div>
+                  <div class="ob-tone-name">Professional</div>
+                  <div class="ob-tone-desc">Trustworthy and polished. Builds credibility.</div>
+                </div>
+              </button>
+              <button type="button" class="ob-tone" data-val="Formal" onclick="obSelectTone(this)">
+                <span class="ob-tone-emoji">🏛️</span>
+                <div>
+                  <div class="ob-tone-name">Formal</div>
+                  <div class="ob-tone-desc">Serious and authoritative. For a traditional, respectable image.</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="ob-field">
+            <label class="ob-label">Preferred Caption Language</label>
+            <div class="ob-lang-grid" id="obLangGrid">
+              <button type="button" class="ob-lang active" data-val="Filipino" onclick="obSelectLang(this)">
+                <span class="ob-lang-flag">🇵🇭</span>
+                <div>
+                  <div class="ob-lang-name">Filipino</div>
+                  <div class="ob-lang-desc">Purong Tagalog</div>
+                </div>
+              </button>
+              <button type="button" class="ob-lang" data-val="Taglish" onclick="obSelectLang(this)">
+                <span class="ob-lang-flag">🌐</span>
+                <div>
+                  <div class="ob-lang-name">Taglish</div>
+                  <div class="ob-lang-desc">Mix ng Filipino &amp; English</div>
+                </div>
+              </button>
+              <button type="button" class="ob-lang" data-val="English" onclick="obSelectLang(this)">
+                <span class="ob-lang-flag">🇬🇧</span>
+                <div>
+                  <div class="ob-lang-name">English</div>
+                  <div class="ob-lang-desc">Full English</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="ob-bottom-bar">
+            <button class="ob-btn-ghost" onclick="goToScreen(2)">← Back</button>
+            <div style="display:flex;gap:10px">
+              <button class="ob-btn-outline" onclick="skipOnboarding()">Skip setup</button>
+              <button class="ob-btn-primary" id="obFinishBtn" onclick="finishOnboarding()">Finish Setup →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tone preview -->
+        <div class="ob-preview-col">
+          <div class="ob-preview-label">Tone Preview</div>
+          <div class="ob-tone-preview-card" id="obTonePreviewCard">
+            <div class="ob-tp-header">
+              <div class="ob-tp-avatar" id="obTpAvatar">🍱</div>
+              <div>
+                <div class="ob-tp-name" id="obTpName">Your Business</div>
+                <div class="ob-tp-time">Just now · 🌐</div>
+              </div>
+            </div>
+            <p class="ob-tp-caption" id="obTpCaption">Magandang umaga sa lahat ng aming mga suki! ☀️ Handa na kaming maglingkod sa inyo ngayon. Bumisita kayo at maranasan ang aming pinakamainam na serbisyo!</p>
+          </div>
+          <div class="ob-preview-tip">
+            <span>✦</span>
+            <span>You can always change this in your Brand Kit settings.</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         SCREEN 4 — DONE!
+    ════════════════════════════════ -->
+    <div class="ob-screen" id="obScreen4">
+      <div class="ob-done-wrap">
+        <div class="ob-done-confetti">
+          <span style="--d:0s;--x:15%;--c:#facc15"></span>
+          <span style="--d:.1s;--x:40%;--c:#3b82f6"></span>
+          <span style="--d:.2s;--x:65%;--c:#22c55e"></span>
+          <span style="--d:.05s;--x:80%;--c:#facc15"></span>
+          <span style="--d:.15s;--x:55%;--c:#a855f7"></span>
+        </div>
+        <div class="ob-done-icon">✓</div>
+        <h1 class="ob-done-title">Brand Kit Ready! 🎉</h1>
+        <p class="ob-done-sub">PostAI now knows your business. Every post will be crafted to match your brand — you won't need to set this up again.</p>
+
+        <div class="ob-done-summary" id="obDoneSummary"></div>
+
+        <div class="ob-done-actions">
+          <a href="generate.html" class="ob-btn-primary ob-btn-lg">✏️ Create My First Post →</a>
+          <a href="dashboard.html" class="ob-btn-ghost-link">Go to Dashboard</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="onboarding.js"></script>
+</body>
+</html>

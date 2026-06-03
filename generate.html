@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PostAI — Create Your Post</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="generate.css" />
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <a href="index.html" class="logo">Post<span>AI</span></a>
+    <div class="step-progress" id="stepProgress">
+      <div class="step-dot active" data-step="1"><span>1</span><div class="step-label">Brand</div></div>
+      <div class="step-line"></div>
+      <div class="step-dot" data-step="2"><span>2</span><div class="step-label">Content</div></div>
+      <div class="step-line"></div>
+      <div class="step-dot" data-step="3"><span>3</span><div class="step-label">Review</div></div>
+      <div class="step-line"></div>
+      <div class="step-dot" data-step="4"><span>4</span><div class="step-label">Schedule</div></div>
+      <div class="step-line"></div>
+      <div class="step-dot" data-step="5"><span>5</span><div class="step-label">Done</div></div>
+    </div>
+    <div class="topbar-credits">
+      <span class="credits-icon">⚡</span>
+      <span id="creditCount">5</span> Posts Remaining
+    </div>
+  </header>
+
+  <!-- FLOW WRAPPER -->
+  <main class="flow-main">
+
+    <!-- ═══════════════════════════════════════
+         STEP 1 — BRAND KIT
+    ════════════════════════════════════════ -->
+    <section class="step-screen active" id="step1">
+      <div class="s1-layout">
+
+        <!-- LEFT: Form -->
+        <div class="s1-form-col">
+          <div class="s1-card">
+            <div class="s1-card-header">
+              <div class="s1-step-pill">STEP 1 OF 5</div>
+              <h1 class="s1-title">Set Up Your Brand Kit</h1>
+              <p class="s1-desc">Tell us about your business so PostAI can create content that sounds like you.</p>
+            </div>
+
+            <!-- Business Name -->
+            <div class="s1-field">
+              <label class="s1-label">Business Name <span class="s1-req">*</span></label>
+              <div class="s1-input-wrap">
+                <span class="s1-input-icon">🏪</span>
+                <input type="text" id="bizName" class="s1-input" placeholder="Nanay's Carinderia" oninput="updateLivePreview()" />
+              </div>
+            </div>
+
+            <!-- Business Category -->
+            <div class="s1-field">
+              <label class="s1-label">Business Category <span class="s1-req">*</span></label>
+              <div class="s1-cat-grid" id="categoryGrid">
+                <button class="s1-cat" data-val="Food & Carinderia" onclick="selectCat(this)">
+                  <span class="s1-cat-icon">🍱</span>
+                  <span class="s1-cat-name">Food &amp;<br/>Carinderia</span>
+                </button>
+                <button class="s1-cat" data-val="Salon & Beauty" onclick="selectCat(this)">
+                  <span class="s1-cat-icon">✂️</span>
+                  <span class="s1-cat-name">Salon &amp;<br/>Beauty</span>
+                </button>
+                <button class="s1-cat" data-val="Hardware Store" onclick="selectCat(this)">
+                  <span class="s1-cat-icon">🔧</span>
+                  <span class="s1-cat-name">Hardware<br/>Store</span>
+                </button>
+                <button class="s1-cat" data-val="Resto-Bar" onclick="selectCat(this)">
+                  <span class="s1-cat-icon">🍻</span>
+                  <span class="s1-cat-name">Resto-Bar</span>
+                </button>
+                <button class="s1-cat" data-val="Clothing & Fashion" onclick="selectCat(this)">
+                  <span class="s1-cat-icon">👗</span>
+                  <span class="s1-cat-name">Clothing &amp;<br/>Fashion</span>
+                </button>
+                <button class="s1-cat" data-val="Sari-Sari Store" onclick="selectCat(this)">
+                  <span class="s1-cat-icon">🛒</span>
+                  <span class="s1-cat-name">Sari-Sari<br/>Store</span>
+                </button>
+                <button class="s1-cat" data-val="Other" onclick="selectCat(this)">
+                  <span class="s1-cat-icon">···</span>
+                  <span class="s1-cat-name">Other</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Logo -->
+            <div class="s1-field">
+              <label class="s1-label">Logo <span class="s1-hint">(optional)</span></label>
+              <div class="s1-logo-row">
+                <input type="file" id="logoFile" accept="image/*" hidden onchange="handleLogoUpload(event)" />
+                <!-- Logo preview box -->
+                <div class="s1-logo-preview" id="logoPreviewBox">
+                  <div class="s1-logo-placeholder" id="logoPlaceholder">
+                    <div class="s1-logo-default">🏪</div>
+                  </div>
+                  <img id="logoImg" src="" alt="" style="display:none;width:100%;height:100%;object-fit:contain;border-radius:10px;" />
+                </div>
+                <!-- Upload button box -->
+                <div class="s1-logo-upload-box" onclick="document.getElementById('logoFile').click()">
+                  <div class="s1-upload-icon">⬆</div>
+                  <div class="s1-upload-text">Upload logo</div>
+                  <div class="s1-upload-sub">PNG or JPG (max 5MB)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Brand Tone -->
+            <div class="s1-field">
+              <label class="s1-label">Brand Tone <span class="s1-req">*</span></label>
+              <div class="s1-tone-grid" id="toneGrid">
+                <button class="s1-tone active" data-val="Friendly" onclick="selectTone(this)">
+                  <span class="s1-tone-emoji">😊</span>
+                  <div><div class="s1-tone-name">Friendly</div><div class="s1-tone-desc">Warm &amp; approachable</div></div>
+                </button>
+                <button class="s1-tone" data-val="Professional" onclick="selectTone(this)">
+                  <span class="s1-tone-emoji">💼</span>
+                  <div><div class="s1-tone-name">Professional</div><div class="s1-tone-desc">Trustworthy &amp; polished</div></div>
+                </button>
+                <button class="s1-tone" data-val="Promotional" onclick="selectTone(this)">
+                  <span class="s1-tone-emoji">📣</span>
+                  <div><div class="s1-tone-name">Promotional</div><div class="s1-tone-desc">Fun &amp; sales-focused</div></div>
+                </button>
+                <button class="s1-tone" data-val="Formal" onclick="selectTone(this)">
+                  <span class="s1-tone-emoji">🏛️</span>
+                  <div><div class="s1-tone-name">Formal</div><div class="s1-tone-desc">Serious &amp; authoritative</div></div>
+                </button>
+              </div>
+            </div>
+          </div><!-- end s1-card -->
+
+          <!-- Bottom bar -->
+          <div class="s1-bottom-bar">
+            <div class="s1-secure">
+              <span class="s1-secure-icon">🛡</span>
+              <div>
+                <div class="s1-secure-title">Secure &amp; private</div>
+                <div class="s1-secure-sub">Your data is always safe with us.</div>
+              </div>
+            </div>
+            <div class="s1-actions">
+              <button class="s1-save-exit" onclick="showToast('Progress saved!','green')">Save &amp; Exit</button>
+              <button class="s1-continue" onclick="goTo(2)">Continue →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Live Preview -->
+        <div class="s1-preview-col">
+          <div class="s1-preview-header">
+            <div class="s1-preview-title">Live Preview</div>
+            <div class="s1-preview-sub">Here's how your brand might look on a post.</div>
+          </div>
+
+          <!-- FB Post card -->
+          <div class="s1-fb-card">
+            <div class="s1-fb-header">
+              <div class="s1-fb-avatar" id="s1Avatar">🍱</div>
+              <div>
+                <div class="s1-fb-name" id="s1FbName">Nanay's Carinderia</div>
+                <div class="s1-fb-time">Just now · 🌐</div>
+              </div>
+              <div class="s1-fb-dots">···</div>
+            </div>
+            <p class="s1-fb-caption">Lutong bahay, araw-araw! 🍲<br />Freshly prepared meals for the whole family.</p>
+            <div class="s1-fb-image" id="s1FbImage">
+              <div class="s1-fb-img-overlay">
+                <div class="s1-fb-img-headline" id="s1ImgHeadline">LUTONG BAHAY,<br/>ARAW-ARAW!</div>
+                <div class="s1-fb-img-sub">Freshly prepared meals<br/>for the whole family.</div>
+              </div>
+              <div class="s1-fb-food-emoji">🍲</div>
+            </div>
+            <div class="s1-fb-reactions">
+              <div class="s1-fb-reacts-left">
+                <span class="s1-react-icons">👍❤️</span>
+                <span class="s1-react-count">128</span>
+              </div>
+              <div class="s1-fb-reacts-right">
+                <span>23 Comments</span>
+                <span>45 Shares</span>
+              </div>
+            </div>
+            <div class="s1-fb-actions">
+              <button class="s1-fb-action">👍 Like</button>
+              <button class="s1-fb-action">💬 Comment</button>
+              <button class="s1-fb-action">↗ Share</button>
+            </div>
+          </div>
+
+          <!-- Info note -->
+          <div class="s1-preview-note">
+            <span class="s1-note-icon">✦</span>
+            <span>We'll use this info to create content that matches your brand. You can update these anytime.</span>
+          </div>
+        </div>
+
+      </div><!-- end s1-layout -->
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         STEP 2 — CONNECT FACEBOOK
+    ════════════════════════════════════════ -->
+    <section class="step-screen" id="step2">
+      <div class="sx-layout sx-layout--center">
+        <div class="sx-card" style="max-width:560px;width:100%">
+          <div class="sx-card-header">
+            <div class="sx-step-pill">STEP 2 OF 5</div>
+            <h1 class="sx-title">Connect Your Facebook Page</h1>
+            <p class="sx-desc">PostAI needs permission to schedule and publish posts on your behalf. This takes under a minute.</p>
+          </div>
+
+          <!-- Connect state -->
+          <div id="fbConnectCard">
+            <div class="sx-fb-hero">
+              <div class="sx-fb-icon-wrap">
+                <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><rect width="44" height="44" rx="12" fill="#1877F2"/><path d="M30 22h-5v-3.3c0-1.2 1-1.7 1.7-1.7H30V12h-4.4c-4.3 0-5.6 3.2-5.6 5.5V22H17v5.5h3V38h5.5V27.5H29L30 22z" fill="white"/></svg>
+              </div>
+              <div class="sx-fb-info">
+                <div class="sx-fb-title">Connect with Facebook</div>
+                <div class="sx-fb-sub">One-click connection — no tech skills needed</div>
+              </div>
+            </div>
+
+            <div class="sx-perms-list">
+              <div class="sx-perm sx-perm--allow">
+                <span class="sx-perm-icon">✓</span>
+                <span>Read your Page name and profile photo</span>
+              </div>
+              <div class="sx-perm sx-perm--allow">
+                <span class="sx-perm-icon">✓</span>
+                <span>Schedule and publish posts</span>
+              </div>
+              <div class="sx-perm sx-perm--never">
+                <span class="sx-perm-icon">🛡</span>
+                <span>We will <strong>never</strong> post without your approval</span>
+              </div>
+            </div>
+
+            <button class="sx-btn-fb" id="fbConnectBtn" onclick="simulateFbConnect()">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect width="22" height="22" rx="6" fill="#1877F2"/><path d="M15 11h-2.5v-1.7c0-.6.5-.8.8-.8H15V6h-2.4c-2.2 0-2.8 1.6-2.8 2.8V11H8v2.8h1.8V20h2.8v-6.2H14.5L15 11z" fill="white"/></svg>
+              Continue with Facebook
+            </button>
+            <p class="sx-fb-note">You can disconnect anytime from Facebook Settings</p>
+          </div>
+
+          <!-- Connected state -->
+          <div id="fbConnected" style="display:none">
+            <div class="sx-connected-banner">
+              <div class="sx-connected-icon">✓</div>
+              <div>
+                <div class="sx-connected-title">Facebook Page Connected!</div>
+                <div class="sx-connected-sub">You're all set to start posting</div>
+              </div>
+            </div>
+            <div class="sx-page-card" id="selectedPage">
+              <div class="sx-page-avatar">🍱</div>
+              <div class="sx-page-info">
+                <div class="sx-page-name" id="pageName">Nanay's Carinderia</div>
+                <div class="sx-page-meta">452 followers · Food &amp; Drink</div>
+              </div>
+              <div class="sx-page-check">✓</div>
+            </div>
+            <p class="sx-switch-page">Not the right page? <a href="#" onclick="showPagePicker()">Switch page →</a></p>
+          </div>
+        </div>
+
+        <div class="sx-bottom-bar">
+          <button class="sx-back" onclick="goTo(1)">← Back</button>
+          <button class="sx-continue" id="step2Next" onclick="goTo(3)" disabled>Continue →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         STEP 3 — CHOOSE CONTENT THEME
+    ════════════════════════════════════════ -->
+    <section class="step-screen" id="step3">
+      <div class="sx-layout">
+        <div class="sx-card" style="flex:1">
+          <div class="sx-card-header">
+            <div class="sx-step-pill">STEP 3 OF 5</div>
+            <h1 class="sx-title">What Do You Want to Post?</h1>
+            <p class="sx-desc">Choose a content theme and PostAI will generate a branded caption and image for you.</p>
+          </div>
+
+          <div class="sx-theme-grid" id="themeGrid">
+            <button class="sx-theme" data-theme="promo" data-label="Promo / Special Offer" onclick="selectTheme(this)">
+              <div class="sx-theme-top">
+                <div class="sx-theme-emoji">🎉</div>
+                <div class="sx-theme-check">✓</div>
+              </div>
+              <div class="sx-theme-name">Promo / Special Offer</div>
+              <div class="sx-theme-desc">Discounts, bundles, limited-time deals</div>
+              <div class="sx-theme-tags"><span>"10% off today!"</span><span>"Buy 2 get 1"</span></div>
+            </button>
+            <button class="sx-theme" data-theme="announcement" data-label="Announcement" onclick="selectTheme(this)">
+              <div class="sx-theme-top">
+                <div class="sx-theme-emoji">📣</div>
+                <div class="sx-theme-check">✓</div>
+              </div>
+              <div class="sx-theme-name">Announcement</div>
+              <div class="sx-theme-desc">New hours, products, or news</div>
+              <div class="sx-theme-tags"><span>"Now open Sundays!"</span><span>"New item"</span></div>
+            </button>
+            <button class="sx-theme" data-theme="holiday" data-label="Holiday Greeting" onclick="selectTheme(this)">
+              <div class="sx-theme-top">
+                <div class="sx-theme-emoji">🎊</div>
+                <div class="sx-theme-check">✓</div>
+              </div>
+              <div class="sx-theme-name">Holiday Greeting</div>
+              <div class="sx-theme-desc">Seasonal and holiday messages</div>
+              <div class="sx-theme-tags"><span>"Happy Pasko!"</span><span>"Maligayang Bati"</span></div>
+            </button>
+            <button class="sx-theme" data-theme="tips" data-label="Tips & Advice" onclick="selectTheme(this)">
+              <div class="sx-theme-top">
+                <div class="sx-theme-emoji">💡</div>
+                <div class="sx-theme-check">✓</div>
+              </div>
+              <div class="sx-theme-name">Tips &amp; Advice</div>
+              <div class="sx-theme-desc">Helpful info for your customers</div>
+              <div class="sx-theme-tags"><span>"3 hair care tips"</span><span>"Tool advice"</span></div>
+            </button>
+            <button class="sx-theme" data-theme="general" data-label="General Update" onclick="selectTheme(this)">
+              <div class="sx-theme-top">
+                <div class="sx-theme-emoji">📝</div>
+                <div class="sx-theme-check">✓</div>
+              </div>
+              <div class="sx-theme-name">General Update</div>
+              <div class="sx-theme-desc">Everyday posts, behind-the-scenes</div>
+              <div class="sx-theme-tags"><span>"Good morning!"</span><span>"Open today!"</span></div>
+            </button>
+            <button class="sx-theme" data-theme="product" data-label="Product Spotlight" onclick="selectTheme(this)">
+              <div class="sx-theme-top">
+                <div class="sx-theme-emoji">⭐</div>
+                <div class="sx-theme-check">✓</div>
+              </div>
+              <div class="sx-theme-name">Product Spotlight</div>
+              <div class="sx-theme-desc">Feature a specific item or service</div>
+              <div class="sx-theme-tags"><span>"Our bestseller"</span><span>"Signature dish"</span></div>
+            </button>
+          </div>
+
+          <!-- Language Selector -->
+          <div class="sx-lang-field" id="langField" style="display:none">
+            <label class="sx-lang-label">Caption Language</label>
+            <div class="sx-lang-opts" id="langOptions">
+              <button class="sx-lang active" data-val="Filipino" onclick="selectLang(this)">
+                <span class="sx-lang-flag">🇵🇭</span>
+                <div><div class="sx-lang-name">Filipino</div><div class="sx-lang-desc">Purong Tagalog</div></div>
+              </button>
+              <button class="sx-lang" data-val="Taglish" onclick="selectLang(this)">
+                <span class="sx-lang-flag">🌐</span>
+                <div><div class="sx-lang-name">Taglish</div><div class="sx-lang-desc">Mix ng Filipino &amp; English</div></div>
+              </button>
+              <button class="sx-lang" data-val="English" onclick="selectLang(this)">
+                <span class="sx-lang-flag">🇬🇧</span>
+                <div><div class="sx-lang-name">English</div><div class="sx-lang-desc">Full English</div></div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Context input (shown after selecting theme) -->
+          <div class="sx-context-box" id="themeContext" style="display:none">
+            <label class="sx-context-label" id="contextLabel">
+              Add details <span class="sx-optional">(optional — more detail = better post)</span>
+            </label>
+            <textarea class="sx-context-input" id="contextInput" placeholder="e.g. Chicken Adobo meal, ₱85, available for lunch only today…"></textarea>
+            <div class="sx-context-tip" id="contextTip">💡 Leave blank and PostAI will generate a general post for your category.</div>
+          </div>
+        </div>
+
+        <div class="sx-bottom-bar">
+          <button class="sx-back" onclick="goTo(2)">← Back</button>
+          <button class="sx-continue" id="step3Next" onclick="goTo(4)" disabled>Generate My Post →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         STEP 4 — AI GENERATION + PREVIEW
+    ════════════════════════════════════════ -->
+    <section class="step-screen" id="step4">
+
+      <!-- ── GENERATING STATE ── -->
+      <div class="sx-generating" id="generatingState">
+        <div class="sx-gen-orb">
+          <div class="sx-gen-ring sx-gen-ring--1"></div>
+          <div class="sx-gen-ring sx-gen-ring--2"></div>
+          <div class="sx-gen-ring sx-gen-ring--3"></div>
+          <div class="sx-gen-emoji">🤖</div>
+        </div>
+        <h2 class="sx-gen-title">Creating your post…</h2>
+        <p class="sx-gen-sub">Our AI is crafting a branded post just for you</p>
+        <div class="sx-gen-steps" id="genStepsList">
+          <div class="sx-gen-step" id="gStep1"><span class="sx-gs-dot"></span>Reading your brand kit</div>
+          <div class="sx-gen-step" id="gStep2"><span class="sx-gs-dot"></span>Writing your caption</div>
+          <div class="sx-gen-step" id="gStep3"><span class="sx-gs-dot"></span>Designing your image</div>
+          <div class="sx-gen-step" id="gStep4"><span class="sx-gs-dot"></span>Applying brand colors</div>
+        </div>
+      </div>
+
+      <!-- ── PREVIEW STATE ── -->
+      <div class="sx-preview-wrap" id="previewState" style="display:none">
+        <div class="sx-layout">
+
+          <!-- LEFT: FB Post Preview -->
+          <div class="sx-preview-left">
+            <div class="sx-section-label">
+              <span>Post Preview</span>
+              <div class="sx-regen-badge">↻ FREE regenerations</div>
+            </div>
+
+            <div class="sx-fb-post" id="fbPostCard">
+              <div class="sx-fpc-header">
+                <div class="sx-fpc-avatar" id="previewAvatar">🍱</div>
+                <div>
+                  <div class="sx-fpc-name" id="previewName">Nanay's Carinderia</div>
+                  <div class="sx-fpc-time">Just now · 🌐</div>
+                </div>
+                <div class="sx-fpc-dots">···</div>
+              </div>
+              <p class="sx-fpc-caption" id="previewCaption">Masarap na tanghalian, sulit na presyo! 🍚 Lunch special ngayon: Chicken Adobo + rice + softdrink — ₱85 lang!</p>
+              <div class="sx-fpc-image" id="previewImageInner">
+                <div class="sx-fpc-img-text">
+                  <div class="sx-fpc-headline" id="previewHeadline">Lunch Special Today!</div>
+                  <div class="sx-fpc-sub" id="previewSub">Adobo + Rice + Drink · ₱85</div>
+                </div>
+                <div class="sx-fpc-img-emoji" id="previewLogoEmoji">🍲</div>
+              </div>
+              <div class="sx-fpc-reactions">
+                <div class="sx-fpc-reacts">👍❤️ <span>128</span></div>
+                <div>23 Comments · 45 Shares</div>
+              </div>
+              <div class="sx-fpc-actions">
+                <button>👍 Like</button>
+                <button>💬 Comment</button>
+                <button>↗ Share</button>
+              </div>
+            </div>
+
+            <div class="sx-regen-row">
+              <button class="sx-regen-btn" id="regenBtn" onclick="regeneratePost()">
+                <span id="regenBtnIcon">↻</span> Regenerate for Free
+              </button>
+              <span class="sx-regen-count">Used: <strong id="regenCount">0</strong></span>
+            </div>
+          </div>
+
+          <!-- RIGHT: Edit & Schedule -->
+          <div class="sx-preview-right">
+            <div class="sx-card" style="flex:1">
+              <div class="sx-section-label" style="margin-bottom:16px">Edit &amp; Schedule</div>
+
+              <div class="sx-edit-field">
+                <label class="sx-edit-label">Caption</label>
+                <textarea class="sx-edit-textarea" id="captionEdit" oninput="document.getElementById('previewCaption').textContent=this.value">Masarap na tanghalian, sulit na presyo! 🍚 Lunch special ngayon: Chicken Adobo + rice + softdrink — ₱85 lang!</textarea>
+              </div>
+              <div class="sx-edit-field">
+                <label class="sx-edit-label">Image Headline</label>
+                <input type="text" class="sx-edit-input" id="headlineEdit" value="Lunch Special Today!" oninput="document.getElementById('previewHeadline').textContent=this.value" />
+              </div>
+              <div class="sx-edit-field">
+                <label class="sx-edit-label">Image Subtext</label>
+                <input type="text" class="sx-edit-input" id="subEdit" value="Adobo + Rice + Drink · ₱85" oninput="document.getElementById('previewSub').textContent=this.value" />
+              </div>
+
+              <div class="sx-edit-field">
+                <label class="sx-edit-label">Post Image</label>
+                <div class="sx-img-opts" id="imgOptions">
+                  <button class="sx-img-opt active" data-val="ai" onclick="selectImgOpt(this)">
+                    <span class="sx-img-opt-icon">✦</span>
+                    <div>
+                      <div class="sx-img-opt-name">AI Generated</div>
+                      <div class="sx-img-opt-desc">Branded text design</div>
+                    </div>
+                  </button>
+                  <button class="sx-img-opt" data-val="upload" onclick="selectImgOpt(this)">
+                    <span class="sx-img-opt-icon">📷</span>
+                    <div>
+                      <div class="sx-img-opt-name">Upload Photo</div>
+                      <div class="sx-img-opt-desc">Use your own image</div>
+                    </div>
+                  </button>
+                </div>
+                <div id="imgUploadArea" style="display:none">
+                  <input type="file" id="postImageFile" accept="image/*" hidden onchange="handlePostImageUpload(event)" />
+                  <div class="sx-img-drop" id="imgDropZone" onclick="document.getElementById('postImageFile').click()">
+                    <div class="sx-img-drop-icon">📷</div>
+                    <div class="sx-img-drop-text">Click to upload a photo</div>
+                    <div class="sx-img-drop-hint">JPG, PNG — max 10MB</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sx-edit-field">
+                <label class="sx-edit-label">Posting Schedule</label>
+                <div class="sx-sched-opts" id="scheduleOptions">
+                  <button class="sx-sched active" data-val="optimal" onclick="selectSched(this)">
+                    <span class="sx-sched-icon">⚡</span>
+                    <div><div class="sx-sched-name">Best Time</div><div class="sx-sched-sub">AI picks optimal time</div></div>
+                    <span class="sx-sched-rec">Recommended</span>
+                  </button>
+                  <button class="sx-sched" data-val="now" onclick="selectSched(this)">
+                    <span class="sx-sched-icon">🕐</span>
+                    <div><div class="sx-sched-name">Post Now</div><div class="sx-sched-sub">Goes live immediately</div></div>
+                  </button>
+                  <button class="sx-sched" data-val="custom" onclick="selectSched(this)">
+                    <span class="sx-sched-icon">📅</span>
+                    <div><div class="sx-sched-name">Pick a Time</div><div class="sx-sched-sub">Choose date &amp; time</div></div>
+                  </button>
+                </div>
+                <div class="sx-custom-time" id="customTime" style="display:none">
+                  <input type="datetime-local" class="sx-edit-input" id="customDateTime" />
+                </div>
+              </div>
+
+              <div class="sx-credit-note">
+                <span class="sx-credit-icon">⚡</span>
+                <span>1 credit will be used when you approve. You have <strong id="creditDisplay">3</strong> credits remaining.</span>
+              </div>
+            </div>
+
+            <div class="sx-bottom-bar sx-bottom-bar--approve">
+              <button class="sx-back" onclick="goTo(3)">← Back</button>
+              <button class="sx-approve-btn" onclick="approvePost()">
+                ✓ Approve &amp; Schedule
+                <span class="sx-approve-credit">−1 credit</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         STEP 5 — CONFIRMED / SCHEDULED
+    ════════════════════════════════════════ -->
+    <section class="step-screen" id="step5">
+      <div class="sx-success-wrap">
+
+        <!-- Confetti dots -->
+        <div class="sx-confetti">
+          <span style="--d:0.0s;--x:20%;--c:var(--yellow-400)"></span>
+          <span style="--d:0.1s;--x:45%;--c:var(--blue-400)"></span>
+          <span style="--d:0.2s;--x:70%;--c:var(--green-500)"></span>
+          <span style="--d:0.05s;--x:35%;--c:var(--yellow-400)"></span>
+          <span style="--d:0.15s;--x:60%;--c:var(--blue-500)"></span>
+        </div>
+
+        <div class="sx-success-icon">
+          <div class="sx-success-circle">✓</div>
+        </div>
+        <h1 class="sx-success-title">Post Scheduled! 🎉</h1>
+        <p class="sx-success-sub">Your post will go live automatically. We'll send you a notification when it's published.</p>
+
+        <!-- Info cards row -->
+        <div class="sx-sched-cards">
+          <div class="sx-sched-card">
+            <div class="sx-sched-card-icon">📅</div>
+            <div class="sx-sched-card-label">Scheduled for</div>
+            <div class="sx-sched-card-val" id="schedTime">Today, 12:00 PM PHT</div>
+          </div>
+          <div class="sx-sched-card">
+            <div class="sx-sched-card-icon">📄</div>
+            <div class="sx-sched-card-label">Facebook Page</div>
+            <div class="sx-sched-card-val" id="schedPage">Nanay's Carinderia</div>
+          </div>
+          <div class="sx-sched-card">
+            <div class="sx-sched-card-icon">⚡</div>
+            <div class="sx-sched-card-label">Credits left</div>
+            <div class="sx-sched-card-val" id="schedCredits">2 credits</div>
+          </div>
+        </div>
+
+        <!-- Referral Dashboard -->
+        <div class="sx-ref-dashboard">
+
+          <!-- Header -->
+          <div class="sx-ref-header">
+            <div class="sx-ref-header-left">
+              <div class="sx-ref-title">🎁 Earn Free Credits</div>
+              <div class="sx-ref-sub">Share your link to earn bonus credits automatically</div>
+            </div>
+            <div class="sx-ref-rules">
+              <div class="sx-ref-rule">
+                <span class="sx-ref-rule-icon sx-rr--blue">👤</span>
+                <div>
+                  <div class="sx-ref-rule-label">Referral Signs Up</div>
+                  <div class="sx-ref-rule-val">+5 credits</div>
+                </div>
+              </div>
+              <div class="sx-ref-rule-divider"></div>
+              <div class="sx-ref-rule">
+                <span class="sx-ref-rule-icon sx-rr--yellow">💳</span>
+                <div>
+                  <div class="sx-ref-rule-label">Referral Tops Up</div>
+                  <div class="sx-ref-rule-val">+5 credits</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats row -->
+          <div class="sx-ref-stats">
+            <div class="sx-ref-stat">
+              <div class="sx-ref-stat-num" id="ref-credits-earned">0</div>
+              <div class="sx-ref-stat-lbl">Credits Earned</div>
+            </div>
+            <div class="sx-ref-stat-divider"></div>
+            <div class="sx-ref-stat">
+              <div class="sx-ref-stat-num" id="ref-biz-count">0</div>
+              <div class="sx-ref-stat-lbl">Businesses Referred</div>
+            </div>
+            <div class="sx-ref-stat-divider"></div>
+            <div class="sx-ref-stat sx-ref-stat--potential">
+              <div class="sx-ref-stat-num ref-potential">+10</div>
+              <div class="sx-ref-stat-lbl">Max per referral</div>
+            </div>
+          </div>
+
+          <!-- Link row -->
+          <div class="sx-rn-link-row">
+            <div class="sx-rn-link-input"><span id="referralLink">postai.ph/ref/nanay123</span></div>
+            <button class="sx-rn-copy" onclick="copyReferral()">Copy Link</button>
+          </div>
+
+          <!-- Share buttons -->
+          <div class="sx-rn-share-row">
+            <button onclick="shareViaMessenger()">💬 Share via Messenger</button>
+            <button onclick="shareViaWhatsApp()">📱 Share via WhatsApp</button>
+          </div>
+
+          <!-- Activity log -->
+          <div class="sx-ref-log-section">
+            <div class="sx-ref-log-title">Referral Activity</div>
+            <div id="ref-history-log">
+              <p class="ref-log-empty">No referral activity yet. Share your link to start earning!</p>
+            </div>
+          </div>
+
+          <!-- Demo buttons (for testing) -->
+          <div class="sx-ref-test-btns">
+            <button class="sx-ref-test-btn" onclick="onReferralSignup('Aling Nena\'s Salon')">
+              🧪 Simulate: Referral Signs Up (+5)
+            </button>
+            <button class="sx-ref-test-btn" onclick="onReferralTopup('Aling Nena\'s Salon')">
+              🧪 Simulate: Referral Tops Up (+5)
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Actions -->
+        <div class="sx-success-actions">
+          <button class="sx-continue" onclick="makeAnother()">+ Create Another Post</button>
+          <a href="index.html" class="sx-back-home">Back to Home</a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="generate.js"></script>
+</body>
+</html>

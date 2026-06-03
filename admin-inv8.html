@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PostAI — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin-inv8.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- ===== LOGIN GATE ===== -->
+  <div class="gate" id="gate">
+    <div class="gate-card">
+      <div class="gate-logo">Post<span>AI</span></div>
+      <div class="gate-title">Admin Access</div>
+      <div class="gate-sub">Enter your admin email to continue.</div>
+      <div class="gate-field">
+        <input type="email" id="gateEmail" class="gate-input" placeholder="admin@email.com" />
+      </div>
+      <button class="gate-btn" onclick="gateLogin()">Continue →</button>
+      <div class="gate-error" id="gateError"></div>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN SHELL ===== -->
+  <div class="admin-shell" id="adminShell" style="display:none">
+
+    <!-- Sidebar -->
+    <aside class="adm-sidebar">
+      <div class="adm-sb-logo">Post<span>AI</span> <span class="adm-badge">Admin</span></div>
+      <nav class="adm-nav">
+        <a class="adm-link active" onclick="showSection('overview', this)"><span>📊</span> Overview</a>
+        <a class="adm-link" onclick="showSection('users', this)"><span>👥</span> Users</a>
+        <a class="adm-link" onclick="showSection('posts', this)"><span>📝</span> Posts</a>
+        <a class="adm-link" onclick="showSection('credits', this)"><span>⚡</span> Credits</a>
+        <a class="adm-link" onclick="showSection('referrals', this)"><span>🔗</span> Referrals</a>
+      </nav>
+      <div class="adm-sb-footer">
+        <div class="adm-sb-admin" id="adminLabel">—</div>
+        <button class="adm-logout" onclick="adminLogout()">↩ Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="adm-main">
+
+      <!-- Topbar -->
+      <div class="adm-topbar">
+        <div class="adm-topbar-title" id="sectionTitle">Overview</div>
+        <button class="adm-refresh" onclick="loadAll()" title="Refresh data">↺ Refresh</button>
+      </div>
+
+      <!-- ═══ OVERVIEW ═══ -->
+      <section class="adm-section active" id="sec-overview">
+        <div class="adm-stat-grid">
+          <div class="adm-stat-card adm-stat--blue">
+            <div class="adm-stat-icon">👥</div>
+            <div class="adm-stat-body">
+              <div class="adm-stat-num" id="ovTotalUsers">—</div>
+              <div class="adm-stat-label">Total Users</div>
+              <div class="adm-stat-sub" id="ovNewUsers">— new this week</div>
+            </div>
+          </div>
+          <div class="adm-stat-card adm-stat--green">
+            <div class="adm-stat-icon">📝</div>
+            <div class="adm-stat-body">
+              <div class="adm-stat-num" id="ovTotalPosts">—</div>
+              <div class="adm-stat-label">Total Posts</div>
+              <div class="adm-stat-sub" id="ovPublishedPosts">— published</div>
+            </div>
+          </div>
+          <div class="adm-stat-card adm-stat--yellow">
+            <div class="adm-stat-icon">⚡</div>
+            <div class="adm-stat-body">
+              <div class="adm-stat-num" id="ovCreditsUsed">—</div>
+              <div class="adm-stat-label">Credits Used</div>
+              <div class="adm-stat-sub" id="ovCreditsTotal">— total in system</div>
+            </div>
+          </div>
+          <div class="adm-stat-card adm-stat--purple">
+            <div class="adm-stat-icon">🔗</div>
+            <div class="adm-stat-body">
+              <div class="adm-stat-num" id="ovTotalReferrals">—</div>
+              <div class="adm-stat-label">Referrals</div>
+              <div class="adm-stat-sub" id="ovToppedUp">— converted</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="adm-two-col">
+          <!-- Recent signups -->
+          <div class="adm-card">
+            <div class="adm-card-title">Recent Signups</div>
+            <div class="adm-table-wrap">
+              <table class="adm-table" id="recentUsersTable">
+                <thead><tr><th>Name / Email</th><th>Business</th><th>Category</th><th>Credits</th><th>Joined</th></tr></thead>
+                <tbody id="recentUsersTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Category breakdown -->
+          <div class="adm-card">
+            <div class="adm-card-title">Users by Category</div>
+            <div class="adm-bar-list" id="categoryBars"></div>
+          </div>
+        </div>
+
+        <!-- Recent posts -->
+        <div class="adm-card" style="margin-top:20px">
+          <div class="adm-card-title">Recent Posts</div>
+          <div class="adm-table-wrap">
+            <table class="adm-table" id="recentPostsTable">
+              <thead><tr><th>Business</th><th>Theme</th><th>Caption</th><th>Status</th><th>Date</th></tr></thead>
+              <tbody id="recentPostsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ USERS ═══ -->
+      <section class="adm-section" id="sec-users">
+        <div class="adm-toolbar">
+          <input type="text" class="adm-search" id="userSearch" placeholder="Search by name, email, or business…" oninput="filterUsers()" />
+          <div class="adm-count" id="userCount">0 users</div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-table-wrap">
+            <table class="adm-table" id="usersTable">
+              <thead><tr><th>Name</th><th>Email</th><th>Business</th><th>Category</th><th>Credits</th><th>Tone</th><th>Language</th><th>Joined</th></tr></thead>
+              <tbody id="usersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ POSTS ═══ -->
+      <section class="adm-section" id="sec-posts">
+        <div class="adm-toolbar">
+          <div class="adm-filter-tabs">
+            <button class="adm-ftab active" onclick="filterPostsAdmin('all', this)">All</button>
+            <button class="adm-ftab" onclick="filterPostsAdmin('upcoming', this)">Upcoming</button>
+            <button class="adm-ftab" onclick="filterPostsAdmin('published', this)">Published</button>
+          </div>
+          <div class="adm-count" id="postCount">0 posts</div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-table-wrap">
+            <table class="adm-table" id="postsTable">
+              <thead><tr><th>Business</th><th>Theme</th><th>Caption</th><th>Language</th><th>Status</th><th>Scheduled</th><th>Created</th></tr></thead>
+              <tbody id="postsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ CREDITS ═══ -->
+      <section class="adm-section" id="sec-credits">
+        <div class="adm-stat-grid adm-stat-grid--3">
+          <div class="adm-stat-card adm-stat--yellow">
+            <div class="adm-stat-icon">⚡</div>
+            <div class="adm-stat-body">
+              <div class="adm-stat-num" id="crTotalCredits">—</div>
+              <div class="adm-stat-label">Total Credits in System</div>
+            </div>
+          </div>
+          <div class="adm-stat-card adm-stat--green">
+            <div class="adm-stat-icon">🎁</div>
+            <div class="adm-stat-body">
+              <div class="adm-stat-num" id="crReferralCredits">—</div>
+              <div class="adm-stat-label">Credits via Referrals</div>
+            </div>
+          </div>
+          <div class="adm-stat-card adm-stat--blue">
+            <div class="adm-stat-icon">📊</div>
+            <div class="adm-stat-body">
+              <div class="adm-stat-num" id="crAvgCredits">—</div>
+              <div class="adm-stat-label">Avg Credits / User</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="adm-two-col" style="margin-top:20px">
+          <div class="adm-card">
+            <div class="adm-card-title">Top Users by Credits</div>
+            <div class="adm-table-wrap">
+              <table class="adm-table">
+                <thead><tr><th>User</th><th>Business</th><th>Credits</th></tr></thead>
+                <tbody id="topCreditsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="adm-card">
+            <div class="adm-card-title">Low Credits (≤ 2)</div>
+            <div class="adm-table-wrap">
+              <table class="adm-table">
+                <thead><tr><th>User</th><th>Business</th><th>Credits</th></tr></thead>
+                <tbody id="lowCreditsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ REFERRALS ═══ -->
+      <section class="adm-section" id="sec-referrals">
+        <div class="adm-stat-grid adm-stat-grid--3">
+          <div class="adm-stat-card adm-stat--purple">
+            <div class="adm-stat-icon">🔗</div>
+            <div class="adm-stat-body">
+              <div class="adm-stat-num" id="refTotal">—</div>
+              <div class="adm-stat-label">Total Referrals</div>
+            </div>
+          </div>
+          <div class="adm-stat-card adm-stat--green">
+            <div class="adm-stat-icon">💰</div>
+            <div class="adm-stat-body">
+              <div class="adm-stat-num" id="refConverted">—</div>
+              <div class="adm-stat-label">Converted (topped up)</div>
+            </div>
+          </div>
+          <div class="adm-stat-card adm-stat--yellow">
+            <div class="adm-stat-icon">⚡</div>
+            <div class="adm-stat-body">
+              <div class="adm-stat-num" id="refCreditsAwarded">—</div>
+              <div class="adm-stat-label">Credits Awarded</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="adm-two-col" style="margin-top:20px">
+          <div class="adm-card">
+            <div class="adm-card-title">All Referrals</div>
+            <div class="adm-table-wrap">
+              <table class="adm-table">
+                <thead><tr><th>Referrer</th><th>Referred</th><th>Topped Up</th><th>Date</th></tr></thead>
+                <tbody id="refTableTbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="adm-card">
+            <div class="adm-card-title">Top Referrers</div>
+            <div class="adm-bar-list" id="topReferrerBars"></div>
+          </div>
+        </div>
+
+        <div class="adm-card" style="margin-top:20px">
+          <div class="adm-card-title">Referral Events Log</div>
+          <div class="adm-table-wrap">
+            <table class="adm-table">
+              <thead><tr><th>User</th><th>Type</th><th>Credits</th><th>Referred</th><th>Note</th><th>Date</th></tr></thead>
+              <tbody id="refEventsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- adm-main -->
+  </div><!-- adminShell -->
+
+  <div class="toast" id="toast"></div>
+
+  <script src="supabase.js"></script>
+  <script src="admin-inv8.js"></script>
+</body>
+</html>
